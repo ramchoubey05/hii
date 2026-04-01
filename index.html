@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shraddha 🌸</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #ffe6f0, #ffffff, #ffd6e7);
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+}
+.active { display: flex; }
+
+.card {
+  background: rgba(255,255,255,0.5);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+h2 { color:#d63384; }
+
+.sub { color:#ff4da6; }
+
+/* bouquet */
+.bouquet {
+  position: relative;
+  width: 360px;
+  height: 480px;
+  margin: 20px auto;
+}
+
+/* wrap */
+.wrap {
+  position: absolute;
+  bottom: 0;
+  left: 52%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 320px;
+  background: url('wrap.png') center/contain no-repeat;
+  z-index: 1;
+}
+
+/* flowers */
+.flower {
+  position: absolute;
+  width: 100px;
+  height: 120px;
+  background: url('lily.png') center/contain no-repeat;
+  z-index: 5;
+}
+
+/* button */
+button {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:pink;
+}
+
+.letter {
+  max-width:350px;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div id="home" class="page active">
+  <div class="card">
+    <h2>For Shraddha 🌸</h2>
+    <p class="sub">ik tumhe tulip pasand hai perfect png nahin mili so Happy Birthday💖</p>
+
+    <div class="bouquet" id="bouquet"></div>
+
+    <button onclick="openLetter()">Open Letter 💌</button>
+    <p>Padh logi kya??? and sorry if wo cheap lage uska bhi reason hai tum aaogi tab bataunga🙂</p>
+  </div>
+</div>
+
+<div id="letter" class="page">
+  <div class="card">
+    <h2>Dear Shraddha 💖</h2>
+    <div class="letter" id="text"></div>
+  </div>
+</div>
+
+<script>
+const bouquet = document.getElementById("bouquet");
+
+/* wrap */
+let wrap = document.createElement("div");
+wrap.className = "wrap";
+bouquet.appendChild(wrap);
+
+/* 🌸 MORE FLOWERS + PERFECT ARRANGEMENT */
+const pos = [
+
+/* TOP */
+[130,30],[90,50],[170,50],
+
+/* UPPER */
+[60,80],[110,70],[160,70],[210,80],
+
+/* CENTER */
+[70,110],[120,100],[170,100],[220,110],
+
+/* LOWER */
+[90,140],[140,130],[190,140],
+
+/* INNER */
+[110,170],[160,170],
+
+/* BASE */
+[135,200]
+
+];
+
+/* flowers */
+pos.forEach(p=>{
+  let f = document.createElement("div");
+  f.className = "flower";
+  f.style.left = p[0]+"px";
+  f.style.top = p[1]+"px";
+  bouquet.appendChild(f);
+});
+
+/* page switch */
+function openLetter(){
+  document.getElementById("home").classList.remove("active");
+  document.getElementById("letter").classList.add("active");
+  type();
+}
+
+/* letter */
+let msg = `Happy Birthday
+
+Your goodbye hurts me it means I spent my time well
+
+Its been a long time and I know things arent the same anymore but some people never really leave your mind
+
+No expectations just something I felt like saying a small part of me still hopes someday a hi from you will come
+
+You can always reach out I will be here
+
+I tried a lot at one point I forgot my self respect but I had to accept silence
+
+Still I wait hoping one day you come back
+
+Tumne shayad kabhi mujhe best friend mana hi nahin par maine mana
+
+We were never the same you were December 31 and I was January 1
+
+If you wanted you could reach me in a day to reach you I had to wait 364 days
+
+Main aaj bhi wait karta hu
+
+Hope you are happy take care Happy Birthday again I will wait`;
+
+let i=0;
+function type(){
+  let el=document.getElementById("text");
+  let inter=setInterval(()=>{
+    if(i<msg.length){
+      el.innerHTML+=msg[i];
+      i++;
+    } else clearInterval(inter);
+  },25);
+}
+</script>
+
+</body>
+</html>
